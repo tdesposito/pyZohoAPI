@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Added
+- `IterRelatedList()` and `MapRelatedList()` take an optional `filter`, applied to each entry before its target is fetched (#5).
+- Document passing query parameters to `Create()`, such as `ignore_auto_number_generation` (#4).
+
 ## [v1.0.0](https://github.com/tdesposito/pyZohoAPI/releases/tag/v1.1.0) - 2024-05-25
 
 ### Added

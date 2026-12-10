@@ -76,6 +76,16 @@ There is no checking to ensure all required fields are set, nor that any of the
 values make sense. If the object was created in Zoho, *self* gets an `ID` and
 is updated with all default fields Zoho provided.
 
+Keyword arguments become query parameters on the create request, for the
+options Zoho takes there rather than in the body. For example, to supply your own
+number instead of Zoho's automatic one:
+
+```{code-block} python
+>>> so = inventory.SalesOrder()
+>>> so.salesorder_number = "SO-EXTERNAL-1001"
+>>> so.Create(ignore_auto_number_generation=True)
+```
+
 Calling `Create()` on a not-New object raises an exception.
 
 ### `Delete()`
@@ -238,6 +248,20 @@ Item #345
 ...   item
 {'meta': {'item_id': "123", ...}, 'object': Item #123}
 {'meta': {'item_id': "345", ...}, 'object': Item #345}
+```
+
+### Filtering a related list
+
+Both `IterRelatedList()` and `MapRelatedList()` take an optional `filter`: a
+callable given each entry of the list in *this* object. An entry it rejects is
+skipped **before** its target is fetched, so the filter can only test fields of
+the entry, not of the target object. It saves an API call per skipped entry:
+
+```{code-block} python
+>>> for item in salesorder.IterRelatedList(inventory.Item, 'line_items', 'item_id',
+...                                        filter=lambda li: li.quantity > 1):
+...   item
+Item #345
 ```
 
 ### `Update()`

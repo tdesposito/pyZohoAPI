@@ -4,7 +4,7 @@
 
 First, of course, fork and clone the repo on GitHub.
 
-We use [Poetry](https://python-poetry.org/) to manage our development virtual
+We use [uv](https://docs.astral.sh/uv/) to manage our development virtual
 environment. This must be installed before starting development on pyZohoAPI.
 
 Once installed, you can set up the virtual environment:
@@ -13,14 +13,14 @@ Once installed, you can set up the virtual environment:
 $ git clone https://github.com/{your-name}/pyZohoAPI.git
 ...snip...
 $ cd pyZohoAPI
-$ poetry install
+$ uv sync
 ...snip...
 ```
 
-Poetry will install all the packages needed, but they're also mentioned below
+uv will install all the packages needed (Python 3.11 or later), but they're also mentioned below
 for completeness.
 
-See the [Poetry docs](https://python-poetry.org/) for more.
+See the [uv docs](https://docs.astral.sh/uv/) for more.
 
 ## Tooling for Testing
 
@@ -61,13 +61,13 @@ require. See the tests codes themselves for the details.
 To run the tests:
 
 ```{code-block} console
-poetry run pytest
+uv run pytest
 ```
 
 Or, a particular test, such as one you added:
 
 ```{code-block} console
-poetry run pytest -k my_test_name
+uv run pytest -k my_test_name
 ```
 
 All the tests are under the `tests` directory, naturally. Contained therein are:
@@ -95,7 +95,7 @@ We use:
 To use sphinx-autobuild:
 
 ```{code-block} console
-poetry run sphinx-autobuild docs docs/build/html --open-browser --watch .
+uv run sphinx-autobuild docs docs/build/html --open-browser --watch .
 ```
 
 ## Commits, Versioning and ChangeLog
@@ -143,7 +143,7 @@ http://localhost:8080. This allows you to send queries to the Zoho APIs and see
 the JSON response data.
 
 ```{code-block} console
-poetry run python tools/interactive-test-server.py
+uv run python tools/interactive-test-server.py
 ```
 
 You can add `--port` and a port number to the above to override the
@@ -158,7 +158,7 @@ The Interactive Shell launches a Python REPL with pyzohoapi pre-loaded and
 confgured (see the section on `private`, above).
 
 ```{code-block} console
-poetry run python -i tools/test-shell.py
+uv run python -i tools/test-shell.py
 ```
 
 ```{note}

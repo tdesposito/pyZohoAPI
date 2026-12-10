@@ -1,14 +1,12 @@
-[tool.poetry]
+[project]
 name = "pyZohoAPI"
 version = "1.0.0"
 description = "Pythonic access to Zoho APIs in the Finance Plus suite."
-authors = ["Todd Esposito <todd@toddesposito.com>"]
+authors = [{ name = "Todd Esposito", email = "todd@toddesposito.com" }]
 license = "MIT"
+license-files = ["LICENSE"]
 readme = "README.md"
-include = ["LICENSE"]
-homepage = "https://github.com/tdesposito/pyZohoAPI"
-repository = "https://github.com/tdesposito/pyZohoAPI"
-documentation = "https://pyzohoapi.readthedocs.io/en/latest/"
+requires-python = ">=3.11"
 keywords = [
   "api",
   "zoho api",
@@ -20,25 +18,39 @@ classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
   "Topic :: Software Development :: Libraries :: Python Modules",
-  "Programming Language :: Python :: 3.6",
-  "Programming Language :: Python :: 3.7",
-  "Programming Language :: Python :: 3.8",
-  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+  "requests>=2.25.1",
+  "simplejson>=3.17.5",
 ]
 
-[tool.poetry.dependencies]
-python = "^3.6"
-requests = "^2.25.1"
-simplejson = "^3.17.5"
+[project.urls]
+Homepage = "https://github.com/tdesposito/pyZohoAPI"
+Repository = "https://github.com/tdesposito/pyZohoAPI"
+Documentation = "https://pyzohoapi.readthedocs.io/en/latest/"
 
-[tool.poetry.dev-dependencies]
-furo = "^2020.12.30-beta.24"
-sphinx = "^3.4.3"
-myst-parser = "^0.13.3"
-sphinx-autobuild = "^2020.9.1"
-sphinx-copybutton = "^0.3.1"
-pytest = "^6.2.4"
+[dependency-groups]
+dev = [
+  "pytest>=8",
+  { include-group = "docs" },
+]
+docs = [
+  "furo",
+  "sphinx>=8",
+  "myst-parser",
+  "sphinx-autobuild",
+  "sphinx-copybutton",
+]
 
 [build-system]
-requires = ["poetry>=0.12"]
-build-backend = "poetry.masonry.api"
+requires = ["uv_build>=0.9,<0.20"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "pyzohoapi"
+module-root = ""

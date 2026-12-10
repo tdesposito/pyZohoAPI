@@ -10,6 +10,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `IterRelatedList()` and `MapRelatedList()` take an optional `filter`, applied to each entry before its target is fetched (#5).
 - Document passing query parameters to `Create()`, such as `ignore_auto_number_generation` (#4).
 
+### Changed
+- Requires Python 3.11 or later (was 3.6). Older Pythons keep resolving to 1.0.0.
+- Development and builds move from Poetry to uv: `uv sync`, `uv run pytest`, `uv build`. `poetry.lock` is replaced by `uv.lock`, which also clears the open Dependabot alerts in the old lock.
+
 ## [v1.0.0](https://github.com/tdesposito/pyZohoAPI/releases/tag/v1.1.0) - 2024-05-25
 
 ### Added

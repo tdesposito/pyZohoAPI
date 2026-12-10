@@ -1,0 +1,8 @@
+# GitHub Actions versions only. Python dependencies are pinned in uv.lock and
+# updated by hand with `uv lock --upgrade`.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

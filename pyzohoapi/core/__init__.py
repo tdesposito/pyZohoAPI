@@ -409,17 +409,29 @@ class ZohoObjectBase:
         else:
             return []
 
-    def IterRelatedList(self, targetType, listKey, idField):
+    def IterRelatedList(self, targetType, listKey, idField, filter=None):
+        """ Yield the object each entry of `listKey` refers to.
+
+        :param filter: optional callable, given each entry of `listKey` (the
+            data in *this* object, not the target); an entry it rejects is
+            skipped before its target is fetched from Zoho.
+        """
         if self._id and self._data:
             for item in self._data.get(listKey, []):
-                yield targetType(item.get(idField))
+                if filter is None or filter(item):
+                    yield targetType(item.get(idField))
         else:
             raise ZohoInvalidOpError("IterRelatedList", self)
 
-    def MapRelatedList(self, targetType, listKey, idField):
+    def MapRelatedList(self, targetType, listKey, idField, filter=None):
+        """ Yield `{'meta': entry, 'object': target}` for each entry of `listKey`.
+
+        :param filter: as for `IterRelatedList()`.
+        """
         if self._id and self._data:
             for item in self._data.get(listKey, []):
-                yield DottedDict({'meta': item.to_python(), 'object': targetType(item.get(idField))})
+                if filter is None or filter(item):
+                    yield DottedDict({'meta': item.to_python(), 'object': targetType(item.get(idField))})
         else:
             raise ZohoInvalidOpError("MapRelatedList", self)
 

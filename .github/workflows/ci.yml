@@ -1,0 +1,71 @@
+name: CI
+
+# Runs on pull requests into release. The repository is public, so Actions
+# minutes are free. Only the offline test runs here: the rest of the suite
+# calls Zoho with credentials from the gitignored tests/private module, so
+# run `uv run pytest` locally before a release.
+#
+# Require the `gate` check in branch protection. It is the one job whose name
+# never changes, so adding a Python version to the matrix needs no
+# protection change.
+
+on:
+  pull_request:
+    branches: [release]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Offline tests
+        run: uv run --locked python -W error -m pytest tests/test_core_related_filter.py
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          python-version: "3.11"
+      - name: Build
+        run: uv build
+      - name: Install the wheel and import it
+        run: |
+          uv venv /tmp/wheelcheck
+          uv pip install --python /tmp/wheelcheck dist/*.whl
+          /tmp/wheelcheck/bin/python -c "import pyzohoapi; from pyzohoapi import ZohoInventory, ZohoBooks"
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          python-version: "3.13"
+      - name: Build the docs
+        run: uv run --locked --group docs sphinx-build -b html docs /tmp/docs-html
+
+  gate:
+    if: always()
+    needs: [test, build, docs]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every job passed
+        run: |
+          [ "${{ needs.test.result }}" = success ] && [ "${{ needs.build.result }}" = success ] && [ "${{ needs.docs.result }}" = success ]

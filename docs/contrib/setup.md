@@ -18,7 +18,8 @@ $ uv sync
 ```
 
 uv will install all the packages needed (Python 3.11 or later), but they're also mentioned below
-for completeness.
+for completeness. The documentation tools are installed only on Python 3.13 or
+later, because the Sphinx release that takes the patched docutils needs it.
 
 See the [uv docs](https://docs.astral.sh/uv/) for more.
 

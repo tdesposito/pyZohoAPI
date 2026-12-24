@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Changed
 - Requires Python 3.11 or later (was 3.6). Older Pythons keep resolving to 1.0.0.
 - Development and builds move from Poetry to uv: `uv sync`, `uv run pytest`, `uv build`. `poetry.lock` is replaced by `uv.lock`, which also clears the open Dependabot alerts in the old lock.
+- Building the docs requires Python 3.13 or later. The library itself still runs on 3.11.
+
+### Security
+- The docs tools lock docutils 0.23.1, which fixes CVE-2026-144963. The library doesn't use docutils.
 
 ## [v1.0.0](https://github.com/tdesposito/pyZohoAPI/releases/tag/v1.1.0) - 2024-05-25
 

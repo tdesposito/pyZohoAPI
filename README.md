@@ -30,14 +30,14 @@ $ python -m pip install pyzohoapi
 
 ### From Source
 
-We use [Poetry](https://python-poetry.org/) for virtual environment and
+We use [uv](https://docs.astral.sh/uv/) for virtual environment and
 dependency management.
 
 ```console
 $ git clone https://github.com/tdesposito/pyZohoAPI.git
 $ cd pyZohoAPI
-$ poetry install
-$ poetry build
+$ uv sync
+$ uv build
 $ pip install dist/*.whl
 ```
 <!-- end installation -->
